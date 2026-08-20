@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>craigslist apartments for rent</title>
+  <link>https://newyork.craigslist.org/search/apa</link>
+  <description>craigslist apartments for rent</description>
+  <item>
+    <title>$2,150 / 2br - Sunny 2BR near park (Brooklyn)</title>
+    <link>https://newyork.craigslist.org/brk/apa/d/sunny-2br/1111111111.html</link>
+    <description>Sunny two bedroom apartment near the park.</description>
+    <pubDate>Thu, 20 Aug 2026 09:15:00 -0400</pubDate>
+    <dc:date>2026-08-20T09:15:00-04:00</dc:date>
+    <guid isPermaLink="true">https://newyork.craigslist.org/brk/apa/d/sunny-2br/1111111111.html</guid>
+  </item>
+  <item>
+    <title>Cozy studio, no fee (Queens)</title>
+    <link>https://newyork.craigslist.org/que/apa/d/cozy-studio/2222222222.html</link>
+    <description>Cozy studio apartment, no broker fee.</description>
+    <pubDate>Thu, 20 Aug 2026 08:40:00 -0400</pubDate>
+    <dc:date>2026-08-20T08:40:00-04:00</dc:date>
+    <guid isPermaLink="true">https://newyork.craigslist.org/que/apa/d/cozy-studio/2222222222.html</guid>
+  </item>
+</channel>
+</rss>
