@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#">
 <channel>
   <title>craigslist apartments for rent</title>
   <link>https://newyork.craigslist.org/search/apa</link>
@@ -19,6 +19,26 @@
     <pubDate>Thu, 20 Aug 2026 08:40:00 -0400</pubDate>
     <dc:date>2026-08-20T08:40:00-04:00</dc:date>
     <guid isPermaLink="true">https://newyork.craigslist.org/que/apa/d/cozy-studio/2222222222.html</guid>
+  </item>
+  <item>
+    <title>&#8364;1,600 / 1br - Bright room near Roeterseiland (Amsterdam-Oost)</title>
+    <link>https://amsterdam.craigslist.org/apa/d/bright-room/3333333333.html</link>
+    <description>Walking distance to the UvA business school campus.</description>
+    <pubDate>Thu, 20 Aug 2026 10:00:00 +0200</pubDate>
+    <dc:date>2026-08-20T10:00:00+02:00</dc:date>
+    <guid isPermaLink="true">https://amsterdam.craigslist.org/apa/d/bright-room/3333333333.html</guid>
+    <geo:lat>52.3370</geo:lat>
+    <geo:long>4.9110</geo:long>
+  </item>
+  <item>
+    <title>&#8364;1,400 / 1br - Apartment in Amsterdam Noord</title>
+    <link>https://amsterdam.craigslist.org/apa/d/noord-apt/4444444444.html</link>
+    <description>Quiet apartment across the IJ.</description>
+    <pubDate>Thu, 20 Aug 2026 07:30:00 +0200</pubDate>
+    <dc:date>2026-08-20T07:30:00+02:00</dc:date>
+    <guid isPermaLink="true">https://amsterdam.craigslist.org/apa/d/noord-apt/4444444444.html</guid>
+    <geo:lat>52.3900</geo:lat>
+    <geo:long>4.9000</geo:long>
   </item>
 </channel>
 </rss>

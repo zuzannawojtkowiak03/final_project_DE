@@ -43,6 +43,10 @@ def main() -> None:
         min_price=settings.min_price,
         max_price=settings.max_price,
         bedrooms=settings.bedrooms,
+        target_lat=settings.target_lat,
+        target_lon=settings.target_lon,
+        radius_km=settings.radius_km,
+        require_geo=settings.require_geo,
     )
     notifier = TelegramNotifier(settings.telegram_bot_token, settings.telegram_chat_id)
     store = SeenStore(settings.db_path)

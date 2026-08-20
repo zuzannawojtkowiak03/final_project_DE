@@ -27,9 +27,12 @@ class TelegramNotifier:
     @staticmethod
     def _format_message(listing: Listing) -> str:
         price_str = f"${listing.price:,}" if listing.price is not None else "Price n/a"
-        return (
-            f"\U0001F3E0 <b>New listing</b>\n"
-            f"{listing.title}\n"
-            f"{price_str}\n"
-            f"{listing.url}"
-        )
+        lines = [
+            f"\U0001F3E0 <b>New listing</b>",
+            listing.title,
+            price_str,
+        ]
+        if listing.distance_km is not None:
+            lines.append(f"{listing.distance_km:.1f} km from target")
+        lines.append(listing.url)
+        return "\n".join(lines)

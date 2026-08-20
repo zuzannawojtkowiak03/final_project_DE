@@ -13,3 +13,6 @@ class Listing:
     url: str
     posted_at: Optional[datetime]
     source: str
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+    distance_km: Optional[float] = None
