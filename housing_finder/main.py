@@ -4,8 +4,8 @@ import time
 
 from housing_finder.config import Settings
 from housing_finder.notifier.telegram_notifier import TelegramNotifier
-from housing_finder.sources.craigslist_rss import CraigslistRSSSource
 from housing_finder.sources.base import ListingSource
+from housing_finder.sources.factory import build_source
 from housing_finder.storage.seen_store import SeenStore
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -37,23 +37,13 @@ def main() -> None:
     args = parser.parse_args()
 
     settings = Settings.from_env()
-    source = CraigslistRSSSource(
-        subdomain=settings.craigslist_subdomain,
-        query=settings.search_query,
-        min_price=settings.min_price,
-        max_price=settings.max_price,
-        bedrooms=settings.bedrooms,
-        target_lat=settings.target_lat,
-        target_lon=settings.target_lon,
-        radius_km=settings.radius_km,
-        require_geo=settings.require_geo,
-    )
+    source = build_source(settings)
     notifier = TelegramNotifier(settings.telegram_bot_token, settings.telegram_chat_id)
     store = SeenStore(settings.db_path)
 
     logger.info(
-        "Starting housing finder (feed: %s, poll every %ss)",
-        source.feed_url(),
+        "Starting housing finder (sources: %s, poll every %ss)",
+        ", ".join(settings.enabled_sources),
         settings.poll_interval_seconds,
     )
     try:

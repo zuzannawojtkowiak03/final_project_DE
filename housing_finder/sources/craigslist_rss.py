@@ -4,14 +4,14 @@ from typing import List, Optional
 
 import feedparser
 
-from housing_finder.geo import haversine_km
 from housing_finder.models import Listing
 from housing_finder.sources.base import ListingSource
+from housing_finder.sources.geo_filter_mixin import GeoFilterMixin
 
 PRICE_RE = re.compile(r"\$([\d,]+)")
 
 
-class CraigslistRSSSource(ListingSource):
+class CraigslistRSSSource(GeoFilterMixin, ListingSource):
     """Reads Craigslist's public search-results RSS feed for apartment listings.
 
     RSS is used instead of HTML scraping because it's a stable, documented
@@ -65,14 +65,7 @@ class CraigslistRSSSource(ListingSource):
     def fetch_listings(self) -> List[Listing]:
         feed = feedparser.parse(self.feed_url())
         listings = [self._parse_entry(entry) for entry in feed.entries]
-        return [listing for listing in listings if self._passes_geo_filter(listing)]
-
-    def _passes_geo_filter(self, listing: Listing) -> bool:
-        if self.target_lat is None or self.target_lon is None or self.radius_km is None:
-            return True
-        if listing.distance_km is None:
-            return not self.require_geo
-        return listing.distance_km <= self.radius_km
+        return self.filter_by_geo(listings)
 
     def _parse_entry(self, entry) -> Listing:
         price_match = PRICE_RE.search(entry.title)
@@ -84,14 +77,7 @@ class CraigslistRSSSource(ListingSource):
 
         lat = _to_float(entry.get("geo_lat"))
         lon = _to_float(entry.get("geo_long"))
-        distance_km = None
-        if (
-            lat is not None
-            and lon is not None
-            and self.target_lat is not None
-            and self.target_lon is not None
-        ):
-            distance_km = haversine_km(lat, lon, self.target_lat, self.target_lon)
+        distance_km = self.compute_distance_km(lat, lon)
 
         return Listing(
             id=entry.get("id") or entry.link,
